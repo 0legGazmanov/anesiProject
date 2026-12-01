@@ -21,7 +21,8 @@
         dimensions: '',
         price: 2990,
         discount: 0,
-        colors: [{ name: '', inStock: 0 }]
+        colors: [{ name: '', inStock: 0 }],
+        images:''
     });
 
     function normalizeColors(colors) {
@@ -50,6 +51,7 @@
         form.price = value?.price ?? 2990;
         form.discount = value?.discount ?? 0;
         form.colors = normalizeColors(value?.colors);
+        form.images = value?.images?.join('\n') ?? '';
     }, { immediate: true });
 
     const finalPrice = computed(() =>
@@ -115,7 +117,8 @@
             dimensions: form.dimensions.trim(),
             price: form.price,
             discount: form.discount,
-            colors: form.colors.map(color => ({name: color.name.trim(), inStock: color.inStock}))
+            colors: form.colors.map(color => ({name: color.name.trim(), inStock: color.inStock})),
+            images: form.images.split('\n').map(image => image.trim()).filter(Boolean),
         };
 
         const success = isEditing.value ? await productsStore.updateProduct('decor', route.params.id, productData) : await productsStore.addProduct('decor', productData);
@@ -151,6 +154,14 @@
                 <div class="field">
                     <label for="decor-description">Описание</label>
                     <textarea id="decor-description" v-model="form.description" rows="5"></textarea>
+                </div>
+                <div class="field">
+                    <label for="decor-images">Изображения</label>
+                    <p class="note">
+                        Каждую ссылку указывай с новой строки.
+                        Первая фотография используется как обложка.
+                    </p>
+                    <textarea id="decor-images" v-model="form.images" rows="4" placeholder="https://example.com/image.jpg"></textarea>
                 </div>
                 <div class="field">
                     <label for="decor-materials">Материалы</label>

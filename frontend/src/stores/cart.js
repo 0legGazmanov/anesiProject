@@ -55,12 +55,8 @@ export const useCartStore = defineStore('cart', () => {
             const savedItems = localStorage.getItem(key);
             const parsedItems = savedItems ? JSON.parse(savedItems) : [];
 
-            items.value = Array.isArray(parsedItems)
-                ? parsedItems.map(item => ({
-                    ...item,
-                    cartKey: getCartKey(item, item.type)
-                }))
-                : [];
+            items.value = Array.isArray(parsedItems) ? parsedItems.map(item => 
+                ({...item, cartKey: getCartKey(item, item.type)})): [];
         } catch (error) {
             console.log(error);
             items.value = [];

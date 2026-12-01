@@ -28,7 +28,8 @@
     <article class="product-card">
         <RouterLink :to="productLink" class="image-link">
             <div class="sad-image">
-                <span>IMAGE PLACEHOLDER</span>
+                <img v-if="product.images?.length" :src="product.images[0]" :alt="product.title" loading="lazy">
+                <span v-else>IMAGE PLACEHOLDER</span>
             </div>
         </RouterLink>
         <div class="content">

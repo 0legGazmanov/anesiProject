@@ -7,7 +7,7 @@
         variant: {
             type: String,
             default: 'primary',
-            validator: value => ['primary', 'secondary', 'text', 'danger'].includes(value)
+            validator: value => ['primary', 'secondary', 'outline', 'text', 'danger'].includes(value)
         },
         size: {
             type: String,

@@ -81,7 +81,7 @@
                 <label for="request-description">
                     Описание проекта
                 </label>
-                <textarea id="request-description" v-model.trim="form.description" placeholder="Расскажите о вашей идее..." rows="5" required></textarea>
+                <textarea id="request-description" v-model.trim="form.description" placeholder="Расскажите о вашей идее..." rows="3" required></textarea>
             </div>
         </div>
         <p v-if="error" class="message error">

@@ -7,7 +7,8 @@
     import { useNotificationsStore } from '@/stores/notifications';
     import ModalBase from '@/components/ui/ModalBase.vue';
     import ButtonBase from '@/components/ui/ButtonBase.vue';
-
+    import ProductImages from '@/components/ui/ProductImages.vue';
+ 
     const route = useRoute();
     const productsStore = useProductsStore();
     const cartStore = useCartStore();
@@ -115,9 +116,7 @@
             </RouterLink>
             <div class="big-box">
                 <div class="photos">
-                    <div class="sad-image">
-                        <span>IMAGE PLACEHOLDER</span>
-                    </div>
+                    <ProductImages :images="product.images" :title="product.title"/>
                 </div>
                 <div class="info">
                     <p class="category">

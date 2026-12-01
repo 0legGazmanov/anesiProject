@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Zen+Antique+Soft&display=swap');
+
+:root {
+    --color-bg: #f5ebe2;
+    --color-light: #f6eee7;
+    --color-surface: #efe1d4;
+    --color-cream: #f2e6da;
+    --color-sand: #eedbc6;
+    --color-text: #301f12;
+    --color-muted: #75604e;
+    --color-gold: #8e6535;
+    --color-gold-light: #ac9479;
+    --color-border: #d4bfab;
+    --color-accent: #301f12;
+    --color-accent-hover: #493324;
+    --color-error: #a44747;
+    --color-success: #52634a;
+    --font-main: 'Montserrat', sans-serif;
+    --font-heading: 'Zen Antique Soft', Georgia, serif;
+    --container-width: 1440px;
+    --container-padding: 48px;
+    --transition: 0.3s ease-in-out;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+strong {
+    font-weight: 600;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+textarea {
+    resize: vertical;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+}
+
+.wrap {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.title {
+    font-size: 56px;
+    font-weight: 400;
+}
+
+.subtitle {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 400;
+}
+
+.description {
+    color: var(--color-muted);
+}
+
+.error {
+    color: var(--color-error);
+    font-size: 14px;
+}
+
+::selection {
+    background: var(--color-gold-light);
+    color: var(--color-text);
+}

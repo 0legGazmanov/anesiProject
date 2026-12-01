@@ -21,7 +21,8 @@
         price: 2990,
         discount: 0,
         inStock: true,
-        items: ''
+        items: '',
+        images: ''
     });
 
     watch(product, (value) => {
@@ -32,6 +33,7 @@
         form.discount = value?.discount ?? 0;
         form.inStock = value?.inStock ?? true;
         form.items = value?.items?.join('\n') ?? '';
+        form.images = value?.images?.join('\n') ?? '';
     }, { immediate: true });
 
     const finalPrice = computed(() =>
@@ -58,10 +60,8 @@
             price: form.price,
             discount: form.discount,
             inStock: form.inStock,
-            items: form.items
-                .split('\n')
-                .map(item => item.trim())
-                .filter(Boolean)
+            items: form.items.split('\n').map(item => item.trim()).filter(Boolean),
+            images: form.images.split('\n').map(image => image.trim()).filter(Boolean),
         };
 
         const success = isEditing.value ? await productsStore.updateProduct('catalog', route.params.id, productData) : await productsStore.addProduct('catalog', productData);
@@ -97,6 +97,14 @@
                 <div class="field">
                     <label for="catalog-description">Описание</label>
                     <textarea id="catalog-description" v-model="form.description" rows="5"></textarea>
+                </div>
+                <div class="field">
+                    <label for="catalog-images">Изображения</label>
+                    <p class="note">
+                        Каждую ссылку указывай с новой строки.
+                        Первая фотография используется как обложка.
+                    </p>
+                    <textarea id="catalog-images" v-model="form.images" rows="4" placeholder="https://example.com/image.jpg"></textarea>
                 </div>
                 <div class="row">
                     <div class="field">

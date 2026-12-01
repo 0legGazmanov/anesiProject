@@ -1,0 +1,215 @@
+@media (max-width: 1200px) {
+    .header .wrap {
+        gap: 24px;
+    }
+
+    .header .logo {
+        font-size: 40px;
+    }
+
+    .header .menu {
+        gap: 24px;
+    }
+
+    .footer .wrap {
+        gap: 24px;
+    }
+
+    .footer .socials {
+        gap: 20px;
+    }
+
+    .modal {
+        max-width: calc(100vw - 48px);
+        max-height: calc(100dvh - 48px);
+    }
+
+    .modal > .content {
+        padding: 36px;
+    }
+
+    .product-card .content {
+        padding: 18px;
+    }
+
+    .product-card .product-name {
+        font-size: 24px;
+    }
+
+    .product-card .price {
+        font-size: 24px;
+    }
+
+    main:is(.catalog, .gallery, .decor) {
+        padding: 48px 0 80px;
+    }
+
+    :is(.catalog, .gallery, .decor) > .wrap > .heading .title {
+        font-size: 52px;
+    }
+
+    :is(.catalog, .gallery, .decor) .products-grid {
+        gap: 24px;
+    }
+
+    :is(.catalog-detail, .gallery-detail, .decor-detail) {
+        padding: 40px 0 80px;
+    }
+
+    :is(.catalog-detail, .gallery-detail, .decor-detail) .big-box {
+        gap: 40px;
+    }
+
+    :is(.catalog-detail, .gallery-detail, .decor-detail) .product-name {
+        font-size: 48px;
+    }
+
+    .hero {
+        min-height: 640px;
+    }
+
+    .hero .title {
+        font-size: 132px;
+    }
+
+    .philosophy {
+        padding: 64px 0;
+    }
+
+    .philosophy .item .text {
+        font-size: 32px;
+    }
+
+    .about {
+        padding: 80px 0;
+    }
+
+    .about .wrap {
+        gap: 48px;
+    }
+
+    .about .title {
+        font-size: 52px;
+    }
+
+    .services {
+        padding: 80px 0;
+    }
+
+    .services .grid {
+        gap: 24px;
+    }
+
+    .services .service-name {
+        font-size: 32px;
+    }
+
+    .atelier-preview {
+        padding: 80px 0;
+    }
+
+    .atelier-preview .wrap {
+        gap: 48px;
+    }
+
+    .atelier-preview .title {
+        font-size: 52px;
+    }
+
+    .basket .big-box {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+        gap: 32px;
+    }
+
+    .basket .item {
+        grid-template-columns: 120px minmax(0, 1fr) auto;
+        gap: 16px;
+    }
+
+    .basket .summary {
+        padding: 32px 28px;
+    }
+
+    .atelier .hero .wrap {
+        gap: 48px;
+    }
+
+    .atelier .hero .title {
+        font-size: 54px;
+    }
+
+    .atelier .services {
+        padding: 80px 0;
+    }
+
+    .atelier .process {
+        padding: 80px 0;
+    }
+
+    .atelier .service {
+        padding: 24px 20px;
+    }
+
+    .atelier .request .wrap {
+        padding: 48px 36px;
+    }
+
+    .account .big-box {
+        grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .account .profile {
+        padding: 32px 28px;
+    }
+
+    .admin > .layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .admin > .layout > .content {
+        min-width: 0;
+        padding: 32px 28px 56px;
+    }
+
+    .admin-sidebar {
+        min-width: 0;
+    }
+
+    .admin .overview .stats {
+        gap: 16px;
+    }
+
+    .admin .overview .stat-card {
+        min-width: 0;
+        padding: 22px;
+    }
+
+    .admin .table-wrap {
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .admin-edit .form {
+        padding: 32px;
+        gap: 24px 28px;
+    }
+
+    .auth-page .visual-text {
+        padding: 36px;
+    }
+
+    .auth-page .visual-text > p {
+        font-size: 96px;
+    }
+
+    .auth-page .visual-text > h2 {
+        font-size: 32px;
+    }
+
+    .auth-page .content {
+        padding: 24px 36px;
+    }
+
+}

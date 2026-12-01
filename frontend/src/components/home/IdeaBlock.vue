@@ -1,25 +1,73 @@
-
 <script setup>
-    import { ref, onMounted, onUnmounted } from 'vue';
+    import { ref, computed, onMounted, onUnmounted } from 'vue';
 
     const phrases = [
-        'Формы, вдохновлённые классикой',
+        'Гармония форм',
         'Комфорт как искусство',
-        'Индивидуальные решения для вашего пространства'
+        'Красота вне времени'
     ];
 
-    const activeIndex = ref(1);
-    let intervalId = null;
+    const slides = [
+        ...phrases,
+        ...phrases,
+        ...phrases
+    ];
 
-    function nextPhrase() {
-        activeIndex.value = (activeIndex.value + 1) % phrases.length;
+    const currentIndex = ref(4);
+    const isAnimating = ref(false);
+    const transitionEnabled = ref(true);
+
+    let intervalId = null;
+    let frameId = null;
+
+    const activeIndex = computed(() => {
+        return currentIndex.value % phrases.length;
+    });
+
+    function move(direction) {
+        if (isAnimating.value) return;
+
+        isAnimating.value = true;
+        currentIndex.value += direction;
     }
 
-    function getPosition(index) {
-        const position = (index - activeIndex.value + phrases.length) % phrases.length;
-        if (position === 0) return 'center';
-        if (position === 1) return 'right';
-        return 'left';
+    function nextPhrase() {
+        move(1);
+    }
+
+    function selectPhrase(index) {
+        if (index === activeIndex.value) return;
+
+        const nextIndex =
+            (activeIndex.value + 1) % phrases.length;
+
+        move(index === nextIndex ? 1 : -1);
+    }
+
+    function finishTransition(event) {
+        if (
+            event.target !== event.currentTarget ||
+            event.propertyName !== 'transform'
+        ) return;
+
+        if (
+            currentIndex.value < phrases.length ||
+            currentIndex.value >= phrases.length * 2
+        ) {
+            transitionEnabled.value = false;
+
+            currentIndex.value =
+                phrases.length + activeIndex.value;
+
+            frameId = requestAnimationFrame(() => {
+                frameId = requestAnimationFrame(() => {
+                    transitionEnabled.value = true;
+                    isAnimating.value = false;
+                });
+            });
+        } else {
+            isAnimating.value = false;
+        }
     }
 
     onMounted(() => {
@@ -28,9 +76,9 @@
 
     onUnmounted(() => {
         clearInterval(intervalId);
+        cancelAnimationFrame(frameId);
     });
 </script>
-
 <template>
     <section id="philosophy" class="philosophy">
         <div class="wrap">
@@ -40,12 +88,16 @@
                 <span class="line"></span>
             </div>
             <div class="content">
-                <div v-for="(phrase, index) in phrases" :key="phrase" class="item" :class="getPosition(index)">
-                    <p class="text">{{ phrase }}</p>
+                <div class="viewport">
+                    <div class="track" :class="{ 'no-transition': !transitionEnabled }" :style="{ '--current-index': currentIndex }" @transitionend="finishTransition">
+                        <div v-for="(phrase, index) in slides" :key="index" class="item" :class="{center: index === currentIndex}">
+                            <p class="text">{{ phrase }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="controls">
-                <button v-for="(phrase, index) in phrases" :key="phrase" type="button" class="dot" :class="{ active: activeIndex === index }" @click="activeIndex = index"></button>
+                <button v-for="(phrase, index) in phrases" :key="phrase" type="button" class="dot" :class="{ active: activeIndex === index }" @click="selectPhrase(index)"></button>
             </div>
         </div>
     </section>

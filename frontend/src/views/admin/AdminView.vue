@@ -313,7 +313,8 @@
                                     <td>
                                         <div class="product-info">
                                             <div class="sad-image">
-                                                IMAGE
+                                                <img v-if="product.images?.length" :src="product.images[0]" :alt="product.title" loading="lazy">
+                                                <span v-else>IMAGE</span>
                                             </div>
                                             <div>
                                                 <strong>{{ product.title }}</strong>

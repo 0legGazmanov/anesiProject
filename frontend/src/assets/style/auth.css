@@ -1,0 +1,256 @@
+.auth-page {
+    display: flex;
+    min-height: 100dvh;
+    background: var(--color-bg);
+}
+
+.auth-page > .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 100dvh;
+    max-width: none;
+    padding: 0;
+}
+
+.auth-page .visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-surface);
+}
+
+.auth-page .visual > .sad-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-sand);
+    color: var(--color-gold-light);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+}
+
+.auth-page .visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(48, 31, 18, 0.3);
+}
+
+.auth-page .visual-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 540px;
+    padding: 48px;
+    text-align: center;
+    color: var(--color-light);
+}
+
+.auth-page .visual-text > p {
+    font-family: var(--font-heading);
+    font-size: 112px;
+    line-height: 1;
+}
+
+.auth-page .visual-text > p::after {
+    content: '✧';
+    display: block;
+    margin-top: 24px;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.auth-page .visual-text > h2 {
+    font-size: 36px;
+    line-height: 1.4;
+}
+
+.auth-page .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    padding: 24px 48px;
+}
+
+.auth-page .content > * {
+    width: 100%;
+    max-width: 520px;
+}
+
+.auth-page .heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.auth-page .heading .subtitle {
+    font-size: 12px;
+    color: var(--color-gold);
+}
+.auth-page .heading .title {
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+.auth-page .visual > .sad-image > span {
+    display: none;
+}
+
+.auth-page .heading .title::after {
+    content: '✧';
+    display: block;
+    margin-top: 10px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--color-gold);
+}
+
+.auth-page .heading .description {
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.auth-page .form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.auth-page .form .field {
+    gap: 6px;
+}
+
+.auth-page .form .field label {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+}
+
+.auth-page .form .field input {
+    min-height: 44px;
+    font-size: 14px;
+}
+
+.auth-page .form > .button-base {
+    min-height: 48px;
+    margin-top: 8px;
+}
+
+.auth-page .form > .button-base i {
+    font-size: 12px;
+}
+
+.auth-page .form > .error {
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.auth-page .password-box {
+    position: relative;
+    width: 100%;
+}
+
+.auth-page .password-box > input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+.auth-page .password-box > .eye {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    color: var(--color-gold-light);
+}
+
+.auth-page .password-box > .eye:hover {
+    color: var(--color-text);
+}
+
+.register-page .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.register-page .form > :not(.field) {
+    grid-column: 1 / -1;
+}
+
+.register-page .checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 4px;
+    cursor: pointer;
+}
+
+.register-page .checkbox input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    accent-color: var(--color-gold);
+    cursor: pointer;
+}
+
+.register-page .checkbox span {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--color-muted);
+}
+
+.login-page .content > * {
+    max-width: 420px;
+}
+
+.login-page .form {
+    gap: 28px;
+}
+
+.auth-page .bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.auth-page .bottom p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--color-muted);
+}
+
+.auth-page .bottom a {
+    margin-left: 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--color-gold-light);
+    font-weight: 500;
+    color: var(--color-text);
+    transition:
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.auth-page .bottom a:hover {
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+}

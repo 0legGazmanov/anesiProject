@@ -11,9 +11,7 @@
     const isEditing = computed(() => route.name === 'gallery-edit');
 
     const product = computed(() =>
-        isEditing.value
-            ? productsStore.getProduct('gallery', route.params.id)
-            : null
+        isEditing.value ? productsStore.getProduct('gallery', route.params.id) : null
     );
 
     const form = reactive({
@@ -24,7 +22,8 @@
         discount: 0,
         materials: [{ name: '', extraPrice: 0 }],
         colors: [{ name: '', extraPrice: 0 }],
-        sizes: [{ name: '', extraPrice: 0 }]
+        sizes: [{ name: '', extraPrice: 0 }], 
+        images:''
     });
 
     function normalizeOptions(options) {
@@ -53,6 +52,7 @@
         form.materials = normalizeOptions(value?.materials);
         form.colors = normalizeOptions(value?.colors);
         form.sizes = normalizeOptions(value?.sizes);
+        form.images = value?.images?.join('\n') ?? '';
     }, { immediate: true });
 
     const finalPrice = computed(() =>
@@ -132,7 +132,8 @@
             discount: form.discount,
             materials: prepareOptions(form.materials),
             colors: prepareOptions(form.colors),
-            sizes: prepareOptions(form.sizes)
+            sizes: prepareOptions(form.sizes),
+            images: form.images.split('\n').map(image => image.trim()).filter(Boolean),
         };
 
         const success = isEditing.value ? await productsStore.updateProduct('gallery', route.params.id, productData) : await productsStore.addProduct('gallery', productData);
@@ -164,9 +165,17 @@
                     <label for="gallery-category">Категория</label>
                     <input id="gallery-category" v-model.trim="form.category" required/>
                 </div>
-                <div class="field">
+                <div class="field"> 
                     <label for="gallery-description">Описание</label>
-                    <textarea id="gallery-description" v-model="form.description" rows="5" required></textarea>
+                    <textarea id="gallery-description" v-model="form.description" rows="2" required></textarea>
+                </div>
+                <div class="field">
+                    <label for="gallery-images">Изображения</label>
+                    <p class="note">
+                        Каждую ссылку указывай с новой строки.
+                        Первая фотография используется как обложка.
+                    </p>
+                    <textarea id="gallery-images" v-model="form.images" rows="4" placeholder="https://example.com/image.jpg"></textarea>
                 </div>
                 <div class="row">
                     <div class="field">

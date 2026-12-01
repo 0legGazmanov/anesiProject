@@ -7,6 +7,8 @@
     import ModalBase from '@/components/ui/ModalBase.vue'
     import ButtonBase from '@/components/ui/ButtonBase.vue';
     import { useNotificationsStore } from '@/stores/notifications';
+    import ProductImages from '@/components/ui/ProductImages.vue';
+
     
     const route = useRoute();
     const productsStore = useProductsStore();
@@ -48,9 +50,7 @@
             </RouterLink>
             <div class="big-box">
                 <div class="photos">
-                    <div class="sad-image">
-                        <span>IMAGE PLACEHOLDER</span>
-                    </div>
+                    <ProductImages :images="product.images" :title="product.title"/>
                 </div>
                 <div class="info">
                     <p class="category">
@@ -62,6 +62,16 @@
                     <p class="description">
                         {{ product.description }}
                     </p>
+                    <section class="included">
+                        <h2 class="section-title">
+                            Состав комплекта
+                        </h2>
+                        <ul class="items">
+                            <li v-for="(item, index) in product.items" :key="index" class="item">
+                                {{ item }}
+                            </li>
+                        </ul>
+                    </section>
                     <div class="money-box">
                         <span class="price">
                             {{ formattedPrice }} ₸
@@ -76,22 +86,13 @@
                     <p class="stock">
                         {{ product.inStock ? 'В наличии' : 'Нет в наличии' }}
                     </p>
-                    <ButtonBase variant="primary" size="lg" class="cart-add" :disabled="!product.inStock" @click="addToCart">
+                    <ButtonBase variant="primary" size="lg" class="cart-add"
+                        :disabled="!product.inStock" @click="addToCart">
                         <i class="fa-solid fa-bag-shopping"></i>
                         Добавить в корзину
                     </ButtonBase>
                 </div>
             </div>
-            <section class="included">
-                <h2 class="section-title">
-                    Состав комплекта
-                </h2>
-                <ul class="items">
-                    <li v-for="(item, index) in product.items" :key="index" class="item">
-                        {{ item }}
-                    </li>
-                </ul>
-            </section>
         </div>
         <div v-else class="not-found">
             <h1>Товар не найден</h1>

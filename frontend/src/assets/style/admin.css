@@ -1,0 +1,905 @@
+.admin {
+    background: var(--color-bg);
+}
+
+.admin > .layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: calc(100vh - 76px);
+}
+
+.admin > .layout > .content {
+    min-width: 0;
+    padding: 40px 48px 64px;
+}
+
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    padding: 32px 0;
+}
+
+.admin-sidebar .brand {
+    padding: 0 24px 28px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin-sidebar .brand p {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--color-gold);
+}
+
+.admin-sidebar .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-sidebar .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 24px;
+    background: transparent;
+    border: none;
+    border-left: 3px solid transparent;
+    font-size: 14px;
+    text-align: left;
+    color: var(--color-muted);
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.admin-sidebar .menu-item i {
+    width: 20px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.admin-sidebar .menu-item:hover {
+    background: var(--color-cream);
+    color: var(--color-text);
+}
+
+.admin-sidebar .menu-item.active {
+    background: var(--color-bg);
+    border-left-color: var(--color-gold);
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+.admin-sidebar .menu-item.active i {
+    color: var(--color-gold);
+}
+
+.admin > .layout > .content > section > .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin .heading .subtitle {
+    font-size: 12px;
+    color: var(--color-gold);
+}
+
+.admin .heading .title {
+    font-size: 44px;
+    line-height: 1.2;
+}
+
+.admin .heading .description {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.admin .overview .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin .overview .stat-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 150px;
+    padding: 24px;
+    background: var(--color-light);
+    border: 1px solid var(--color-border);
+    text-align: left;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.admin .overview .stat-card::after {
+    content: '✧';
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 22px;
+    color: var(--color-gold);
+}
+
+.admin .overview .stat-card:hover {
+    background: var(--color-cream);
+    border-color: var(--color-gold);
+}
+
+.admin .overview .stat-card span {
+    padding-right: 24px;
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+.admin .overview .stat-card strong {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.admin .overview .total {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.admin .overview-blocks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.admin .overview-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 28px;
+    background: var(--color-light);
+    border: 1px solid var(--color-border);
+}
+
+.admin .overview-block .section-title {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.admin .overview-block p {
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+.admin .overview-block .button-base {
+    margin-top: auto;
+}
+
+.admin > .layout > .content > .products > .heading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.admin .products > .heading > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin .create-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 12px;
+    min-height: 44px;
+    padding: 12px 24px;
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: var(--color-light);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background var(--transition);
+}
+
+.admin .create-link:hover {
+    background: var(--color-accent-hover);
+}
+
+.admin .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    background: var(--color-light);
+}
+
+.admin .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.admin .table-wrap thead {
+    background: var(--color-surface);
+}
+
+.admin .table-wrap th {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    white-space: nowrap;
+}
+
+.admin .table-wrap td {
+    padding: 18px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+    line-height: 1.6;
+}
+
+.admin .table-wrap tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin .table-wrap tbody tr {
+    transition: background var(--transition);
+}
+
+.admin .table-wrap tbody tr:hover {
+    background: var(--color-cream);
+}
+
+.admin .table-wrap td strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin .table-wrap td p {
+    font-size: 12px;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.admin .products-table {
+    min-width: 850px;
+}
+
+.admin .products-table .product-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin .products-table .sad-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--color-gold-light);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.admin .products-table .sad-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.admin .products-table .product-id {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--color-muted);
+}
+
+.admin .products-table .money-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+.admin .products-table .price {
+    width: 100%;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin .products-table .old-price {
+    font-size: 11px;
+    text-decoration: line-through;
+    color: var(--color-muted);
+    white-space: nowrap;
+}
+
+.admin .products-table .discount {
+    padding: 2px 6px;
+    background: rgba(164, 71, 71, 0.08);
+    font-size: 10px;
+    color: var(--color-error);
+}
+
+.admin .products-table .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.admin .products-table .edit-link,
+.admin .products-table .remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 28px;
+    padding: 4px 0;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.admin .products-table .edit-link {
+    color: var(--color-gold);
+    transition: color var(--transition);
+}
+
+.admin .products-table .edit-link:hover {
+    color: var(--color-text);
+}
+
+.admin .products-table .remove {
+    color: var(--color-error);
+}
+
+.admin .products-table .remove:hover {
+    color: var(--color-text);
+}
+
+.admin .orders-table {
+    min-width: 960px;
+}
+
+.admin .requests-table {
+    min-width: 760px;
+}
+
+.admin .orders-table td:nth-child(5) {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.admin .orders-table select,
+.admin .requests-table select {
+    width: 100%;
+    min-width: 150px;
+    min-height: 36px;
+    padding: 8px 10px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color var(--transition);
+}
+
+.admin .orders-table select:hover,
+.admin .requests-table select:hover {
+    border-color: var(--color-gold);
+}
+
+.admin .orders-table select:focus,
+.admin .requests-table select:focus {
+    outline: none;
+    border-color: var(--color-gold);
+}
+
+.admin .orders-table select:disabled,
+.admin .requests-table select:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.admin .table-wrap .button-base--secondary {
+    background: transparent;
+    border: 1px solid var(--color-border);
+}
+
+.admin .table-wrap .button-base--secondary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-light);
+}
+
+.admin .no-stuff {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 280px;
+    padding: 40px 24px;
+    background: var(--color-light);
+    border: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.admin .no-stuff::before {
+    content: '✧';
+    margin-bottom: 8px;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--color-gold);
+}
+
+.admin .no-stuff h2 {
+    font-size: 28px;
+}
+
+.admin .no-stuff p {
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+.admin > .layout > .content > section > .error {
+    margin-bottom: 20px;
+}
+
+.modal:has(.order-details) {
+    max-width: 760px;
+}
+
+.order-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.order-details > .subtitle {
+    font-size: 12px;
+    text-align: center;
+    color: var(--color-gold);
+}
+
+.order-details > h2 {
+    margin-bottom: 16px;
+    font-size: 34px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.order-details > p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.order-details > p strong {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.order-details > h3 {
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.order-details .order-product {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 20px;
+    background: var(--color-cream);
+    border: 1px solid var(--color-border);
+}
+
+.order-details .order-product > strong {
+    margin-bottom: 6px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.order-details .order-product > p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.order-details .order-product > p:last-child {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.order-details .order-product + h3 {
+    padding: 16px 0;
+    font-size: 26px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.order-details .order-product + h3 + h3 {
+    margin-top: 0;
+    padding-top: 8px;
+    border-top: none;
+}
+
+.order-details > .button-base {
+    align-self: center;
+    min-width: 180px;
+    margin-top: 16px;
+    background: transparent;
+    border: 1px solid var(--color-gold-light);
+}
+
+.order-details > .button-base:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-light);
+}
+
+.modal:has(.request-details) {
+    max-width: 640px;
+}
+
+.request-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.request-details > .subtitle {
+    font-size: 12px;
+    text-align: center;
+    color: var(--color-gold);
+}
+
+.request-details > h2 {
+    margin-bottom: 16px;
+    font-size: 32px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.request-details > p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.request-details > p strong {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.request-details > .description {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 20px 24px;
+    background: var(--color-cream);
+    border: 1px solid var(--color-border);
+}
+
+.request-details > .description > strong {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.request-details > .description > p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.request-details > .button-base {
+    align-self: center;
+    min-width: 180px;
+    margin-top: 16px;
+    background: transparent;
+    border: 1px solid var(--color-gold-light);
+}
+
+.request-details > .button-base:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-light);
+}
+
+.admin-edit {
+    padding: 48px 0 80px;
+}
+
+.admin-edit > .wrap {
+    max-width: 1056px;
+}
+
+
+.admin-edit .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.admin-edit .back {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--color-muted);
+    transition: color var(--transition);
+}
+
+.admin-edit .back:hover {
+    color: var(--color-gold);
+}
+
+.admin-edit .back i {
+    transition: transform var(--transition);
+}
+
+.admin-edit .back:hover i {
+    transform: translateX(-4px);
+}
+
+.admin-edit .heading .subtitle {
+    font-size: 12px;
+    color: var(--color-gold);
+}
+
+.admin-edit .heading .title {
+    font-size: 44px;
+    line-height: 1.2;
+}
+
+.admin-edit .form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+    padding: 36px 40px;
+    background: var(--color-light);
+    border: 1px solid var(--color-border);
+}
+
+.admin-edit .form > * {
+    grid-column: 1 / -1;
+}
+
+.admin-edit .form > .field:nth-child(1),
+.admin-edit .form > .field:nth-child(2) {
+    grid-column: auto;
+}
+
+.decor-edit .form > .field:has(#decor-materials),
+.decor-edit .form > .field:has(#decor-dimensions) {
+    grid-column: auto;
+}
+
+.admin-edit .field {
+    gap: 8px;
+}
+
+.admin-edit .field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-gold);
+}
+
+.admin-edit .field input,
+.admin-edit .field textarea {
+    min-height: 44px;
+    font-size: 14px;
+}
+
+.admin-edit .field textarea {
+    min-height: 120px;
+    line-height: 1.8;
+}
+
+.admin-edit .field .note {
+    font-size: 12px;
+    color: var(--color-muted);
+}
+
+.admin-edit .form > .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.admin-edit .money-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--color-cream);
+    border: 1px solid var(--color-border);
+}
+
+.admin-edit .money-box > span {
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.admin-edit .money-box > p {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--color-text);
+}
+
+.admin-edit .options-field {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+}
+
+.admin-edit .options-field > label {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: normal;
+    color: var(--color-text);
+}
+
+.admin-edit .option-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px auto;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-edit .option-row input {
+    min-width: 0;
+    width: 100%;
+}
+
+.admin-edit .option-row > button {
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    color: var(--color-error);
+    transition: background var(--transition);
+}
+
+.admin-edit .option-row > button:hover:not(:disabled) {
+    background: rgba(164, 71, 71, 0.08);
+}
+
+.admin-edit .option-row > button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.admin-edit .add-option {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 10px 18px;
+    background: transparent;
+    border: 1px solid var(--color-gold-light);
+    font-size: 13px;
+    color: var(--color-text);
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.admin-edit .add-option:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-light);
+}
+
+.admin-edit .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+}
+
+.admin-edit .checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-gold);
+    cursor: pointer;
+}
+
+.admin-edit .checkbox label {
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-edit .actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+.admin-edit .actions > .button-base {
+    min-width: 240px;
+}
+
+.admin-edit .cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 120px;
+    padding: 12px 24px;
+    border: 1px solid var(--color-gold-light);
+    font-size: 14px;
+    line-height: 1.4;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.admin-edit .cancel:hover {
+    background: var(--color-surface);
+    border-color: var(--color-gold);
+}
+
+.admin-edit .not-found {
+    padding: 64px 32px;
+    background: var(--color-light);
+    border: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.admin-edit .not-found h2 {
+    font-size: 32px;
+}

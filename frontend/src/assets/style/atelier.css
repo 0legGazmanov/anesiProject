@@ -1,0 +1,294 @@
+.atelier .hero {
+    display: flex;
+    align-items: center;
+    min-height: 620px;
+    padding: 80px 0;
+    background: var(--color-bg);
+}
+
+.atelier .hero .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 64px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.atelier .hero .content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 560px;
+    text-align: left;
+}
+
+.atelier .hero .subtitle {
+    font-size: 14px;
+    color: var(--color-gold);
+}
+
+.atelier .hero .title {
+    font-size: 58px;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+.atelier .hero .title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 1px;
+    margin-top: 24px;
+    background: var(--color-gold);
+}
+
+.atelier .hero .description {
+    max-width: 480px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.atelier .hero .button-base {
+    gap: 28px;
+    margin-top: 8px;
+    padding: 16px 28px;
+}
+
+.atelier .hero .button-base i {
+    transition: transform var(--transition);
+}
+
+.atelier .hero .button-base:hover i {
+    transform: translateY(4px);
+}
+
+.atelier .hero .visual {
+    min-width: 0;
+}
+
+.atelier .hero .sad-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    background: var(--color-surface);
+    background-image: url('../images/pages/materials.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.atelier .hero .sad-image::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--color-border);
+    pointer-events: none;
+}
+
+.atelier .hero .sad-image span {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--color-gold-light);
+    display: none;
+}
+
+.atelier .services {
+    padding: 80px 0;
+    background: var(--color-light);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.atelier .services .heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+.atelier .services .heading .subtitle {
+    color: var(--color-gold);
+}
+
+.atelier .services .section-title {
+    font-size: 44px;
+}
+
+.atelier .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.atelier .service {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 36px;
+    text-align: center;
+}
+
+.atelier .service + .service {
+    border-left: 1px solid var(--color-border);
+}
+
+.atelier .service::before {
+    content: '✦';
+    font-size: 24px;
+    line-height: 1;
+    color: var(--color-gold);
+}
+
+.atelier .service .title {
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.atelier .service .description {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.atelier .process {
+    padding: 100px 0;
+    background: var(--color-bg);
+}
+
+.atelier .process .heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 56px;
+    text-align: center;
+}
+
+.atelier .process .subtitle {
+    color: var(--color-gold);
+}
+
+.atelier .process .section-title {
+    font-size: 44px;
+}
+
+.atelier .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.atelier .step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+}
+
+.atelier .step .number {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-gold-light);
+    font-family: var(--font-heading);
+    font-size: 64px;
+    line-height: 1;
+    color: var(--color-gold-light);
+}
+
+.atelier .step .number::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-gold);
+}
+
+.atelier .step .title {
+    padding-right: 24px;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.atelier .step .description {
+    padding-right: 32px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.atelier .request {
+    padding: 64px 0;
+    background: var(--color-light);
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: 32px;
+}
+
+.atelier .request .wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: calc(100% - var(--container-padding) * 2);
+    max-width: 1120px;
+    padding: 48px 40px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-gold-light);
+    text-align: center;
+}
+
+.atelier .request .wrap::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--color-border);
+    pointer-events: none;
+}
+
+.atelier .request .wrap::after {
+    content: '✧';
+    order: -1;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--color-gold);
+}
+
+.atelier .request .subtitle {
+    color: var(--color-gold);
+}
+
+.atelier .request .section-title {
+    font-size: 44px;
+    line-height: 1.2;
+}
+
+.atelier .request .description {
+    max-width: 480px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.atelier .request .button-base {
+    gap: 28px;
+    margin-top: 8px;
+    padding: 16px 32px;
+}
+
+.atelier .request .button-base i {
+    transition: transform var(--transition);
+}
+
+.atelier .request .button-base:hover i {
+    transform: translateX(4px);
+}

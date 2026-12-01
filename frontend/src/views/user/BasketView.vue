@@ -150,7 +150,8 @@
                     <article v-for="item in cartStore.items" :key="item.cartKey" class="item">
                         <div class="photos">
                             <div class="sad-image">
-                                <span>IMAGE PLACEHOLDER</span>
+                                <img v-if="item.images?.length" :src="item.images[0]" :alt="item.title" loading="lazy">
+                                <span v-else>IMAGE</span>
                             </div>
                         </div>
                         <div class="info">

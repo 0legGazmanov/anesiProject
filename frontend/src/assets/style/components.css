@@ -1,0 +1,700 @@
+.header {
+    width: 100%;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 32px;
+}
+
+.header .brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.header .logo {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    line-height: 1;
+}
+
+.header .brand-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--color-gold-light);
+}
+
+.header .brand-description {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+}
+
+.header .menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.header .menu-toggle {
+    display: none;
+}
+
+.header .menu a {
+    position: relative;
+    padding: 26px 0;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color var(--transition);
+}
+
+.header .menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-text);
+    transform: scaleX(0);
+    transition: transform var(--transition);
+}
+
+.header .menu a:hover {
+    color: var(--color-gold);
+}
+
+.header .menu a:hover::after,
+
+.header .menu a.router-link-active::after {
+    transform: scaleX(1);
+}
+
+.header .actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.header .actions a {
+    transition: color var(--transition);
+}
+
+.header .actions a:hover {
+    color: var(--color-gold);
+}
+
+.header .login-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 7px 14px;
+    border: 1px solid var(--color-gold);
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.header .actions .login-link:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-light);
+}
+
+.footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+}
+
+.footer .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.footer .copyright {
+    font-size: 12px;
+    color: var(--color-muted);
+}
+
+.footer .socials {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer .socials a {
+    font-size: 20px;
+    color: var(--color-text);
+    transition: color var(--transition);
+}
+
+.footer .socials a:hover {
+    color: var(--color-gold);
+}
+
+.button-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-family: var(--font-main);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.button-base--primary {
+    background: var(--color-accent);
+    color: var(--color-light);
+}
+
+.button-base--primary:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+}
+
+.button-base--secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.button-base--secondary:hover:not(:disabled) {
+    background: var(--color-sand);
+}
+
+.button-base--outline {
+    background: transparent;
+    border-color: var(--color-gold);
+    color: var(--color-text);
+}
+
+.button-base--outline:hover:not(:disabled) {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-light);
+}
+
+.button-base--text {
+    background: transparent;
+    color: var(--color-text);
+}
+
+.button-base--text:hover:not(:disabled) {
+    color: var(--color-gold);
+}
+
+.button-base--danger {
+    background: var(--color-error);
+    color: var(--color-light);
+}
+
+.button-base--danger:hover:not(:disabled) {
+    background: #8c3636;
+}
+
+.button-base--sm {
+    min-height: 34px;
+    padding: 7px 14px;
+    font-size: 12px;
+}
+
+.button-base--md {
+    min-height: 44px;
+    padding: 12px 24px;
+    font-size: 14px;
+}
+
+.button-base--lg {
+    min-height: 52px;
+    padding: 16px 32px;
+    font-size: 16px;
+}
+
+.button-base--full {
+    width: 100%;
+}
+
+.button-base--loading {
+    cursor: wait;
+}
+
+.button-base:disabled {
+    opacity: 0.5;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(48, 31, 18, 0.6);
+    backdrop-filter: blur(6px);
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100dvh - 48px);
+    padding: 10px;
+    overflow-y: auto;
+    background: var(--color-light);
+    border: 1px solid var(--color-gold-light);
+    box-shadow: 0 24px 80px rgba(48, 31, 18, 0.2);
+    scrollbar-width: none;
+}
+
+.modal > .content {
+    width: 100%;
+    padding: 36px 32px 32px;
+    border: 1px solid var(--color-gold-light);
+}
+
+.modal > .content::before {
+    content: '✧';
+    display: block;
+    margin-bottom: 18px;
+    font-size: 26px;
+    line-height: 1;
+    text-align: center;
+    color: var(--color-gold);
+}
+
+.modal > .close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    min-height: 32px;
+    padding: 0;
+    font-size: 20px;
+    color: var(--color-gold);
+}
+
+.modal > .close:hover:not(:disabled) {
+    color: var(--color-text);
+}
+
+.modal::-webkit-scrollbar {
+    display: none;
+}
+
+.edit-modal .actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.fields > .row {
+    display: flex;
+    gap: 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-gold);
+}
+
+.field input,
+
+.field select,
+
+.field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-gold-light);
+    border-radius: 0;
+    font-size: 14px;
+    color: var(--color-text);
+    transition: border-color var(--transition);
+}
+
+.field input::placeholder,
+
+.field textarea::placeholder {
+    color: var(--color-muted);
+    opacity: 0.65;
+}
+
+.field input:hover,
+
+.field select:hover,
+
+.field textarea:hover {
+    border-color: var(--color-gold);
+}
+
+.field input:focus,
+
+.field select:focus,
+
+.field textarea:focus {
+    outline: none;
+    border-color: var(--color-text);
+}
+
+.field select {
+    cursor: pointer;
+}
+
+.field select option {
+    background: var(--color-light);
+    color: var(--color-text);
+}
+
+.field textarea {
+    min-height: 100px;
+    line-height: 1.8;
+}
+
+.field input:disabled,
+
+.field select:disabled,
+
+.field textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.modal:has(.request-form) {
+    max-width: 760px;
+}
+
+.modal:has(.request-form) > .content {
+    padding: 24px 36px;
+}
+
+.modal:has(.request-form) > .content::before {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.request-form {
+    gap: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.request-form .heading {
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.request-form .fields {
+    gap: 12px 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.request-form .field {
+    gap: 2px;
+}
+
+.request-form .field input,
+
+.request-form .field select {
+    min-height: 36px;
+    padding: 6px 0;
+}
+
+.request-form textarea {
+    height: 80px;
+    min-height: 80px;
+    padding: 6px 0;
+    resize: none;
+}
+
+.request-form .fields > .row {
+    display: contents;
+}
+
+.request-form .field:has(#request-service),
+
+.request-form .field:has(#request-description) {
+    grid-column: 1 / -1;
+}
+
+.request-form .subtitle {
+    font-size: 12px;
+    color: var(--color-gold);
+}
+
+.request-form .title {
+    font-size: 40px;
+}
+
+.request-form .description {
+    max-width: 440px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.request-form > .button-base {
+    align-self: center;
+    min-width: 240px;
+    margin-top: 4px;
+}
+
+.request-form .message {
+    font-size: 13px;
+    text-align: center;
+}
+
+.modal:has(.checkout-modal) {
+    max-width: 760px;
+    max-height: none;
+}
+
+.modal:has(.checkout-modal) > .content {
+    padding: 20px 32px;
+}
+
+.modal:has(.checkout-modal) > .content::before {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.checkout-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.checkout-modal > h2 {
+    font-size: 38px;
+    text-align: center;
+}
+
+.checkout-modal form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+}
+
+.checkout-modal form > h3 {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    font-size: 20px;
+    text-align: center;
+    color: var(--color-gold);
+}
+
+.checkout-modal input,
+
+.checkout-modal textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 8px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-gold-light);
+    border-radius: 0;
+    font-size: 14px;
+    color: var(--color-text);
+    transition: border-color var(--transition);
+}
+
+.checkout-modal input::placeholder,
+
+.checkout-modal textarea::placeholder {
+    color: var(--color-muted);
+    opacity: 0.65;
+}
+
+.checkout-modal input:hover,
+
+.checkout-modal textarea:hover {
+    border-color: var(--color-gold);
+}
+
+.checkout-modal input:focus,
+
+.checkout-modal textarea:focus {
+    outline: none;
+    border-color: var(--color-text);
+}
+
+.checkout-modal textarea {
+    grid-column: 1 / -1;
+    height: 48px;
+    resize: none;
+    min-height: 48px;
+}
+
+.checkout-modal form > p {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.checkout-modal form > p:first-of-type {
+    margin-top: 4px;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--color-text);
+}
+
+.checkout-modal form > .error {
+    color: var(--color-error);
+}
+
+.checkout-modal form > .button-base {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 240px;
+    margin-top: 4px;
+}
+
+.success-modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 0;
+    text-align: center;
+}
+
+.success-modal > i {
+    font-size: 48px;
+    color: var(--color-gold);
+}
+
+.success-modal .title {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.success-modal .description {
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.success-modal .button-base {
+    min-width: 180px;
+    margin-top: 12px;
+}
+
+.toast {
+    position: fixed;
+    top: 100px;
+    right: 32px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 300px;
+    max-width: 420px;
+    padding: 18px 20px;
+    --toast-color: var(--color-gold);
+    background: var(--color-light);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--toast-color);
+    box-shadow: 0 8px 24px rgba(48, 31, 18, 0.08);
+    animation: toast-in 0.3s ease both;
+}
+
+.toast.success {
+    --toast-color: var(--color-success);
+}
+
+.toast.error {
+    --toast-color: var(--color-error);
+}
+
+.toast.info {
+    --toast-color: var(--color-gold);
+}
+
+.toast > i {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: var(--toast-color);
+}
+
+.toast .message {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.toast .close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    color: var(--color-muted);
+    transition: color var(--transition);
+}
+
+.toast .close:hover {
+    color: var(--color-text);
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
